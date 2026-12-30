@@ -1,14 +1,10 @@
-from pathlib import Path
-
 import pdfplumber
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
 from google import genai
 from google.genai import errors
 from pdfminer.pdfparser import PDFException
 
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
 app = FastAPI(title="Smart AI CV Checker API")
 
 
@@ -67,39 +63,9 @@ Job description:
     return response.text.strip()
 
 
-@app.get("/", include_in_schema=False)
-def serve_index():
-    return FileResponse(ROOT_DIR / "index.html", media_type="text/html")
-
-
-@app.get("/styles.css", include_in_schema=False)
-def serve_stylesheet():
-    return FileResponse(ROOT_DIR / "styles.css", media_type="text/css")
-
-
-@app.get("/app.js", include_in_schema=False)
-def serve_script():
-    return FileResponse(ROOT_DIR / "app.js", media_type="text/javascript")
-
-
-@app.get("/public/icons/briefcase.svg", include_in_schema=False)
-def serve_briefcase_icon():
-    return FileResponse(
-        ROOT_DIR / "public" / "icons" / "briefcase.svg",
-        media_type="image/svg+xml",
-    )
-
-
-@app.get("/public/icons/index.js", include_in_schema=False)
-def serve_icon_index():
-    return FileResponse(
-        ROOT_DIR / "public" / "icons" / "index.js",
-        media_type="text/javascript",
-    )
-
-
-@app.post("/api/analyze")
+@app.post("/{request_path:path}")
 def analyze_cv(
+    request_path: str,
     api_key: str = Form(...),
     language: str = Form(...),
     job_description: str = Form(...),
