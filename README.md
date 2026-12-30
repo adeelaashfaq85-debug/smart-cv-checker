@@ -16,8 +16,8 @@ asks Gemini 3.5 Flash-Lite for a bilingual or single-language analysis report.
 ## Deploy to Vercel
 
 Import this project in Vercel with the repository root as the Root Directory.
-The static frontend is served from `index.html`; requests under `/api/` are
-rewritten to the standalone FastAPI function in `api/index.py`.
+The FastAPI app serves `/` from `index.html`, serves the frontend assets
+directly, and processes analysis requests through its API route.
 
 The API key is supplied with each analysis request and is not saved by this app.
 The CV and job description are sent to Gemini for analysis.
