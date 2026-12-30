@@ -1,10 +1,15 @@
+from pathlib import Path
+
 import pdfplumber
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from google import genai
 from google.genai import errors
 from pdfminer.pdfparser import PDFException
 
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
 app = FastAPI(title="Smart AI CV Checker API")
 
 
@@ -61,6 +66,28 @@ Job description:
         raise ValueError("Gemini returned an empty report. Please try again.")
 
     return response.text.strip()
+
+
+@app.get("/", include_in_schema=False)
+def serve_index():
+    return FileResponse(ROOT_DIR / "index.html", media_type="text/html")
+
+
+@app.get("/styles.css", include_in_schema=False)
+def serve_stylesheet():
+    return FileResponse(ROOT_DIR / "styles.css", media_type="text/css")
+
+
+@app.get("/app.js", include_in_schema=False)
+def serve_script():
+    return FileResponse(ROOT_DIR / "app.js", media_type="text/javascript")
+
+
+app.mount(
+    "/public",
+    StaticFiles(directory=ROOT_DIR / "public"),
+    name="public",
+)
 
 
 @app.post("/{request_path:path}")
