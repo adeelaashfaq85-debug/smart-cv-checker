@@ -38,6 +38,20 @@
 
         <form id="analysis-form">
           <section class="settings-grid" aria-label="Analysis settings">
+            <label class="field-card" for="api-key">
+              <span class="field-heading">
+                <span class="field-label">Gemini API key</span>
+                <span class="field-hint">Used for this analysis only</span>
+              </span>
+              <input
+                id="api-key"
+                name="api_key"
+                type="password"
+                placeholder="Paste your Gemini API key"
+                autocomplete="off"
+                required
+              />
+            </label>
             <label class="field-card" for="language">
               <span class="field-heading">
                 <span class="field-label">Report language</span>
@@ -93,8 +107,8 @@
 
           <div class="submit-row">
             <p class="privacy-note">
-              Your CV and job description are sent to Gemini for analysis and
-              are not saved by this app.
+              Your API key is sent only with this request and is not saved by
+              this app. Your CV and job description are sent to Gemini.
             </p>
             <button id="analyze-button" class="primary-button" type="submit" disabled>
               Analyze CV

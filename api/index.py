@@ -69,7 +69,7 @@ Job description:
 
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
+        model="gemini-2.5-flash-lite",
         contents=prompt,
     )
 
@@ -107,15 +107,16 @@ def serve_briefcase_icon():
 @app.post("/{request_path:path}")
 def analyze_cv(
     request_path: str,
+    api_key: str = Form(""),
     language: str = Form(...),
     job_description: str = Form(...),
     cv: UploadFile = File(...),
 ):
-    api_key = os.environ.get("GEMINI_API_KEY")
+    api_key = api_key.strip() or os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or not api_key.strip():
         raise HTTPException(
             status_code=503,
-            detail="Gemini API key is not configured on the server.",
+            detail="Add a Gemini API key or configure GEMINI_API_KEY on the server.",
         )
 
     if language not in {"English and Urdu", "English", "Urdu"}:
@@ -134,7 +135,7 @@ def analyze_cv(
 
     try:
         report = generate_report(
-            api_key.strip(),
+            api_key,
             cv_text,
             job_description.strip(),
             language,
