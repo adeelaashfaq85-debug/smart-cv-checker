@@ -10,8 +10,8 @@ asks Gemini 3.5 Flash-Lite for a bilingual or single-language analysis report.
 2. Install dependencies with `pip install -r requirements.txt`.
 3. Install the Vercel CLI.
 4. Run `vercel dev` from the project root.
-5. Open the local URL printed by Vercel, enter a Gemini API key, upload a PDF,
-   and paste the job description.
+5. Set `GEMINI_API_KEY` in the environment, then open the local URL printed by
+   Vercel, upload a PDF, and paste the job description.
 
 ## Deploy to Vercel
 
@@ -19,5 +19,6 @@ Import this project in Vercel with the repository root as the Root Directory.
 The FastAPI app serves `/` from `index.html`, serves the frontend assets
 directly, and processes analysis requests through its API route.
 
-The API key is supplied with each analysis request and is not saved by this app.
-The CV and job description are sent to Gemini for analysis.
+Set `GEMINI_API_KEY` in the Vercel project Environment Variables. The key stays
+on the server and is not included in frontend requests. The CV and job description
+are sent to Gemini for analysis.

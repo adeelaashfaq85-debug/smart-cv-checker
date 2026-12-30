@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pdfplumber
@@ -106,13 +107,16 @@ def serve_briefcase_icon():
 @app.post("/{request_path:path}")
 def analyze_cv(
     request_path: str,
-    api_key: str = Form(...),
     language: str = Form(...),
     job_description: str = Form(...),
     cv: UploadFile = File(...),
 ):
-    if not api_key.strip():
-        raise HTTPException(status_code=400, detail="Enter your Gemini API key.")
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key or not api_key.strip():
+        raise HTTPException(
+            status_code=503,
+            detail="Gemini API key is not configured on the server.",
+        )
 
     if language not in {"English and Urdu", "English", "Urdu"}:
         raise HTTPException(status_code=400, detail="Choose a supported report language.")
