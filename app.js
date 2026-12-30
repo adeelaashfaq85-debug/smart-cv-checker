@@ -1,7 +1,7 @@
 import { icons } from "/public/icons/index.js";
 
 const form = document.querySelector("#analysis-form");
-const fileInput = document.querySelector("#cv-file");
+const fileInput = document.querySelector("#cvFile");
 const fileName = document.querySelector("#file-name");
 const uploadZone = document.querySelector("#upload-zone");
 const analyzeButton = document.querySelector("#analyze-button");
