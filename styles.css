@@ -244,6 +244,7 @@ button {
 }
 
 .upload-zone {
+  position: relative;
   display: flex;
   min-height: 184px;
   flex-direction: column;
@@ -259,19 +260,19 @@ button {
 }
 
 .upload-zone:hover,
-.upload-zone:focus-within {
+.upload-zone:focus-within,
+.upload-zone.is-dragging {
   border-color: var(--plum-light);
   background: #211e22;
 }
 
 .upload-zone input {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .upload-title {
@@ -305,7 +306,11 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 18px 0 4px;
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
 }
 
 .privacy-note {
@@ -318,6 +323,9 @@ button {
 
 .primary-button,
 .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 19px;
   border: 1px solid #725f73;
@@ -327,6 +335,11 @@ button {
   font-size: 13px;
   font-weight: 650;
   transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.primary-button {
+  min-width: 150px;
+  flex: 0 0 auto;
 }
 
 .primary-button:hover:not(:disabled),
