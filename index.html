@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compare your CV with a job description and prepare for your interview."
+    />
+    <title>Smart AI CV Checker</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Smart AI CV Checker home">
+          <span class="brand-icon-wrap">
+            <img id="brand-icon" alt="" aria-hidden="true" />
+          </span>
+          <span class="brand-copy">
+            <span class="brand-eyebrow">CAREER TOOLKIT</span>
+            <span class="brand-name">Smart AI CV Checker</span>
+          </span>
+        </a>
+        <span class="ready-badge"><span></span> READY TO REVIEW</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow">CV REVIEW &amp; INTERVIEW PREP</p>
+          <h1>Make your next move<br />with <span>confidence.</span></h1>
+          <p class="hero-copy">
+            See how your experience fits the role, find ways to strengthen your
+            CV, and get ready for the interview.
+          </p>
+        </section>
+
+        <form id="analysis-form">
+          <section class="settings-grid" aria-label="Analysis settings">
+            <label class="field-card" for="api-key">
+              <span class="field-heading">
+                <span class="field-label">Gemini API key</span>
+                <span class="field-hint">Used for this request only</span>
+              </span>
+              <input
+                id="api-key"
+                name="api_key"
+                type="password"
+                placeholder="Paste your API key"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <label class="field-card" for="language">
+              <span class="field-heading">
+                <span class="field-label">Report language</span>
+                <span class="field-hint">Choose your preferred language</span>
+              </span>
+              <select id="language" name="language">
+                <option>English and Urdu</option>
+                <option>English</option>
+                <option>Urdu</option>
+              </select>
+            </label>
+          </section>
+
+          <section class="input-grid" aria-label="CV and job description">
+            <div class="input-card">
+              <div class="card-heading">
+                <span class="step-number">01</span>
+                <div>
+                  <h2>Your CV</h2>
+                  <p>Upload a text-based PDF</p>
+                </div>
+              </div>
+              <label class="upload-zone" for="cv-file">
+                <input
+                  id="cv-file"
+                  name="cv"
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  required
+                />
+                <span class="upload-title">Choose a PDF to upload</span>
+                <span class="upload-help">Select your CV from this device</span>
+                <span id="file-name" class="file-name">PDF file</span>
+              </label>
+            </div>
+
+            <div class="input-card">
+              <div class="card-heading">
+                <span class="step-number">02</span>
+                <div>
+                  <h2>Job description</h2>
+                  <p>Paste the role you are targeting</p>
+                </div>
+              </div>
+              <textarea
+                id="job-description"
+                name="job_description"
+                placeholder="Paste the job description here..."
+                required
+              ></textarea>
+            </div>
+          </section>
+
+          <div class="submit-row">
+            <p class="privacy-note">
+              Your CV and API key are sent securely to the services needed for
+              this analysis and are not saved by this app.
+            </p>
+            <button id="analyze-button" class="primary-button" type="submit">
+              Analyze CV
+            </button>
+          </div>
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <section id="results" class="results-card" aria-labelledby="results-title" hidden>
+          <div class="results-heading">
+            <div>
+              <p class="eyebrow">YOUR PERSONALIZED REVIEW</p>
+              <h2 id="results-title">CV analysis</h2>
+            </div>
+            <button id="download-button" class="secondary-button" type="button">
+              Download Report
+            </button>
+          </div>
+          <pre id="report-content" class="report-content" dir="auto"></pre>
+        </section>
+      </main>
+
+      <footer>
+        <span>Smart AI CV Checker</span>
+        <span>Review your report and keep every claim truthful to your experience.</span>
+      </footer>
+    </div>
+  </body>
+</html>
