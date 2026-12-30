@@ -2,40 +2,45 @@ import { icons } from "/public/icons/index.js";
 
 const form = document.querySelector("#analysis-form");
 const fileInput = document.querySelector("#cv-file");
-const uploadZone = document.querySelector("#upload-zone");
 const fileName = document.querySelector("#file-name");
+const uploadZone = document.querySelector("#upload-zone");
 const analyzeButton = document.querySelector("#analyze-button");
 const statusMessage = document.querySelector("#status-message");
 const results = document.querySelector("#results");
 const reportContent = document.querySelector("#report-content");
 const downloadButton = document.querySelector("#download-button");
 
-let selectedCv = null;
-
 document.querySelector("#brand-icon").src = icons.briefcase;
 
-function selectCv(file) {
+function showSelectedFile(file) {
   if (!file) {
+    fileName.textContent = "PDF file";
+    analyzeButton.disabled = true;
     return;
   }
 
   if (!file.name.toLowerCase().endsWith(".pdf")) {
-    selectedCv = null;
     fileInput.value = "";
     fileName.textContent = "PDF file";
     statusMessage.textContent = "Please choose a PDF file.";
     statusMessage.classList.add("is-error");
+    analyzeButton.disabled = true;
     return;
   }
 
-  selectedCv = file;
   fileName.textContent = file.name;
   statusMessage.textContent = "";
   statusMessage.classList.remove("is-error");
+  analyzeButton.disabled = false;
 }
 
 fileInput.addEventListener("change", () => {
-  selectCv(fileInput.files[0]);
+  showSelectedFile(fileInput.files[0]);
+});
+
+uploadZone.addEventListener("dragenter", (event) => {
+  event.preventDefault();
+  uploadZone.classList.add("is-dragging");
 });
 
 uploadZone.addEventListener("dragover", (event) => {
@@ -43,40 +48,43 @@ uploadZone.addEventListener("dragover", (event) => {
   uploadZone.classList.add("is-dragging");
 });
 
-uploadZone.addEventListener("dragleave", () => {
-  uploadZone.classList.remove("is-dragging");
+uploadZone.addEventListener("dragleave", (event) => {
+  if (!uploadZone.contains(event.relatedTarget)) {
+    uploadZone.classList.remove("is-dragging");
+  }
 });
 
 uploadZone.addEventListener("drop", (event) => {
   event.preventDefault();
   uploadZone.classList.remove("is-dragging");
-  selectCv(event.dataTransfer.files[0]);
+  const file = event.dataTransfer.files[0];
+
+  if (!file) {
+    return;
+  }
+
+  if (!file.name.toLowerCase().endsWith(".pdf")) {
+    showSelectedFile(file);
+    return;
+  }
+
+  const transfer = new DataTransfer();
+  transfer.items.add(file);
+  fileInput.files = transfer.files;
+  showSelectedFile(file);
 });
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-
-  if (!selectedCv) {
-    statusMessage.textContent = "Choose a PDF CV before starting the analysis.";
-    statusMessage.classList.add("is-error");
-    return;
-  }
-
-  if (!form.reportValidity()) {
-    return;
-  }
-
   results.hidden = true;
   statusMessage.textContent = "Analyzing your CV and job description...";
   statusMessage.classList.remove("is-error");
   analyzeButton.disabled = true;
 
   try {
-    const formData = new FormData(form);
-    formData.set("cv", selectedCv, selectedCv.name);
     const response = await fetch("/api/analyze", {
       method: "POST",
-      body: formData,
+      body: new FormData(form),
     });
     const data = await response.json();
 
@@ -92,7 +100,7 @@ form.addEventListener("submit", async (event) => {
       error instanceof Error ? error.message : "The analysis could not be completed.";
     statusMessage.classList.add("is-error");
   } finally {
-    analyzeButton.disabled = false;
+    analyzeButton.disabled = !fileInput.files.length;
   }
 });
 

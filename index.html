@@ -65,10 +65,12 @@
                   id="cv-file"
                   name="cv"
                   type="file"
-                  accept="application/pdf,.pdf"
+                  accept=".pdf,application/pdf"
+                  hidden
+                  required
                 />
                 <span class="upload-title">Choose a PDF to upload</span>
-                <span class="upload-help">Click to browse or drag and drop a PDF</span>
+                <span class="upload-help">Select your CV from this device</span>
                 <span id="file-name" class="file-name">PDF file</span>
               </label>
             </div>
@@ -95,7 +97,7 @@
               Your CV and job description are sent to Gemini for analysis and
               are not saved by this app.
             </p>
-            <button id="analyze-button" class="primary-button" type="submit">
+            <button id="analyze-button" class="primary-button" type="submit" disabled>
               Analyze CV
             </button>
           </div>
